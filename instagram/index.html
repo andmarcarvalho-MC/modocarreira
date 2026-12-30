@@ -100,7 +100,7 @@ const r=document.referrer.toLowerCase();
 const origem=ORIGENS.includes(pasta)?pasta:/instagram/.test(r)?'instagram':/tiktok/.test(r)?'tiktok':/youtu/.test(r)?'youtube':/whatsapp/.test(r)?'comunidade':r&&!r.includes(location.host)?new URL(r).host:'direto';
 function conta(path,title,event){
   if(!GC||location.hostname==='127.0.0.1')return;
-  const q=new URLSearchParams({p:path,t:title,r:origem,e:event?'true':'false',s:[screen.width,screen.height,devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2,8)});
+  const q=new URLSearchParams({p:path,t:title,r:origem,e:event?'true':'false',s:screen.width,q:'',rnd:Math.random().toString(36).slice(2,8)});
   const u='https://'+GC+'.goatcounter.com/count?'+q;
   if(!(navigator.sendBeacon&&navigator.sendBeacon(u))){new Image().src=u}
 }
